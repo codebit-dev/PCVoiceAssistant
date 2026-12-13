@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCVoiceAssistant — Documentation &amp; Download</title>
+  <meta name="description" content="Standalone Windows system-tray utility for voice-controlled and process-triggered hardware modes (Movie/Silent, Balanced, Game/Performance)." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="11" rx="3" />
+            <path d="M5 10a7 7 0 0 0 14 0" />
+            <line x1="12" y1="17" x2="12" y2="22" />
+            <line x1="8" y1="22" x2="16" y2="22" />
+          </svg>
+        </span>
+        <span>PCVoiceAssistant</span>
+        <span class="brand-version">v1.0</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#manual">Manual</a>
+        <a href="#commands">Commands</a>
+        <a href="#configuration">Configuration</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+      </nav>
+
+      <a class="btn btn-primary" href="https://github.com/codebit-dev/PCVoiceAssistant/releases/latest/download/PCVoiceAssistant.exe" download="PCVoiceAssistant.exe" data-download-exe>
+        Download .exe
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-layout">
+        <div>
+          <div class="eyebrow">Windows 10 / 11 x64 • Standalone Executable</div>
+          <h1>Hardware mode switching &amp; media control from the system tray.</h1>
+          <p class="lead">
+            PCVoiceAssistant is a single-file Windows background utility that replaces heavy
+            manufacturer control suites. Switch power plans, fan curves, display refresh rates,
+            audio endpoints, and system utilities via voice (English, Banglish, Hinglish) or
+            automatic process detection.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/codebit-dev/PCVoiceAssistant/releases/latest/download/PCVoiceAssistant.exe" download="PCVoiceAssistant.exe" data-download-exe>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download PCVoiceAssistant.exe (153.3 MB)</span>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="#manual">Read Manual</a>
+          </div>
+
+          <div class="checksum-row">
+            <span>SHA-256:</span>
+            <span class="checksum-val" id="sha256-val">7A84407C7DFFF11985D25F272A33C0E2D435C06F19EE6A4ED48A7B2CA8409893</span>
+            <button type="button" class="copy-inline" data-copy-target="sha256-val">Copy</button>
+          </div>
+        </div>
+
+        <aside class="spec-panel" aria-label="Release Specifications">
+          <div class="spec-panel-head">
+            <span>Release Details</span>
+            <span>win-x64</span>
+          </div>
+          <table class="spec-table">
+            <tbody>
+              <tr>
+                <th>Binary</th>
+                <td>PCVoiceAssistant.exe</td>
+              </tr>
+              <tr>
+                <th>Size</th>
+                <td>153.3 MB (single file)</td>
+              </tr>
+              <tr>
+                <th>Dependencies</th>
+                <td>None (Python bundled)</td>
+              </tr>
+              <tr>
+                <th>Wake Engine</th>
+                <td>openWakeWord (ONNX)</td>
+              </tr>
+              <tr>
+                <th>STT Engine</th>
+                <td>faster-whisper tiny (int8)</td>
+              </tr>
+              <tr>
+                <th>Config / Cache</th>
+                <td>./config.json, ./models</td>
+              </tr>
+              <tr>
+                <th>Elevation</th>
+                <td>UAC prompt (powercfg / WMI)</td>
+              </tr>
+            </tbody>
+          </table>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="manual">
+      <div class="container">
+        <div class="section-header">
+          <h2>User Manual</h2>
+          <p>How to install, locate the system tray controls, and issue voice or automated commands.</p>
+        </div>
+
+        <div class="steps-list">
+          <div class="step-card">
+            <div class="step-index">1</div>
+            <div>
+              <h3>Place and Run the Executable</h3>
+              <p>Move <code>PCVoiceAssistant.exe</code> into its own folder (for example <code>C:\Tools\PCVoiceAssistant\</code>) and double-click it. Accept the UAC prompt so <code>powercfg</code>, display settings, and WMI thermal calls execute with Administrator rights.</p>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-index">2</div>
+            <div>
+              <h3>First-Run Initialization</h3>
+              <p>On first startup, the app runs <code>powercfg /list</code> and writes your PC's power plan GUIDs to <code>config.json</code> next to the executable. It downloads the Whisper <code>tiny</code> int8 model once into <code>./models</code> for subsequent offline use.</p>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-index">3</div>
+            <div>
+              <h3>Locate the System Tray Icon</h3>
+              <p>Because this is a background tray application, no desktop window opens. Click the <strong><code>^</code> (Show hidden icons)</strong> button near the Windows clock and <strong>right-click</strong> the microphone icon to open the menu. Drag it onto the taskbar to pin it.</p>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-index">4</div>
+            <div>
+              <h3>Voice Wake Word &amp; Auto-Watcher</h3>
+              <p>Say <strong>"Hey Jarvis"</strong>, wait for the brief wake chime, then speak your command within 5 seconds. Alternatively, enable <strong>Auto-Detect Games &amp; Movies</strong> in the tray menu to switch modes automatically when listed <code>.exe</code> apps start or exit.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tray-states" aria-label="Tray icon status colors">
+          <strong style="color:var(--text);">Tray Icon Indicators:</strong>
+          <span class="tray-state"><span class="dot" style="background:#22c55e;"></span>Green — Balanced Mode</span>
+          <span class="tray-state"><span class="dot" style="background:#3b82f6;"></span>Blue — Movie / Silent Mode</span>
+          <span class="tray-state"><span class="dot" style="background:#ea580c;"></span>Orange — Game / Performance Mode</span>
+          <span class="tray-state"><span class="dot" style="background:#64748b;"></span>Gray — Voice Listening Paused</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="commands">
+      <div class="container">
+        <div class="section-header">
+          <h2>Voice Command Reference</h2>
+          <p>Multilingual intent matching across English (EN), Banglish / Bengali (BN), and Hinglish / Hindi (HI). Click any phrase to copy.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="Command categories">
+            <button type="button" class="tab-btn active" data-cat="all">All</button>
+            <button type="button" class="tab-btn" data-cat="modes">Modes &amp; Display</button>
+            <button type="button" class="tab-btn" data-cat="media">Media &amp; Audio</button>
+            <button type="button" class="tab-btn" data-cat="system">System Utilities</button>
+          </div>
+          <input type="search" id="cmd-search" class="search-box" placeholder="Filter commands..." aria-label="Filter voice commands" />
+        </div>
+
+        <div class="table-wrap">
+          <table class="cmd-table">
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>Behavior</th>
+                <th>Supported Phrases</th>
+              </tr>
+            </thead>
+            <tbody id="cmd-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="configuration">
+      <div class="container">
+        <div class="section-header">
+          <h2>Configuration &amp; Hardware Backends</h2>
+          <p>Right-click the tray icon and select <strong>Open config.json</strong> to customize thermal hooks, watched executables, and feedback.</p>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="panel">
+            <h3>Supported Fan &amp; Thermal Controllers</h3>
+            <ul>
+              <li><strong>Universal FanControl</strong> — Runs <code>FanControl.exe -c &lt;profile.json&gt;</code> for silent, balanced, and game curves.</li>
+              <li><strong>ASUS G-Helper / ATK WMI</strong> — Invokes G-Helper CLI or <code>AsusAtkWmi_WMNB</code> thermal policy.</li>
+              <li><strong>Lenovo Legion WMI</strong> — Calls <code>LENOVO_GAMEZONE_DATA.SetSmartFanMode</code>.</li>
+              <li><strong>Custom CLI Hooks</strong> — Executes user-defined shell commands via <code>thermal.custom_commands</code>.</li>
+            </ul>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">
+              <span>CLI Usage</span>
+              <button type="button" class="copy-inline" data-copy-target="cli-code">Copy</button>
+            </div>
+            <pre id="cli-code">PCVoiceAssistant.exe --no-elevate --command "game mode"
+PCVoiceAssistant.exe --no-elevate --command "movie mode on kor"
+PCVoiceAssistant.exe --test --no-elevate</pre>
+          </div>
+        </div>
+
+        <div class="code-card">
+          <div class="code-card-head">
+            <span>config.json (selected options)</span>
+            <button type="button" class="copy-inline" data-copy-target="cfg-code">Copy</button>
+          </div>
+          <pre id="cfg-code">{
+  "display": { "movie_refresh_hz": 60, "game_refresh_hz": "max", "dim_keyboard_in_movie": true },
+  "thermal": { "oem_backend": "auto", "fancontrol_exe": "", "ghelper_exe": "" },
+  "voice": { "wake_word": "hey_jarvis", "wake_threshold": 0.45, "whisper_model": "tiny", "whisper_compute_type": "int8" },
+  "feedback": { "mode": "chime" },
+  "watcher": {
+    "enabled": false,
+    "game_processes": ["cs2.exe", "valorant.exe", "cyberpunk2077.exe"],
+    "movie_processes": ["vlc.exe", "mpv.exe", "PotPlayerMini64.exe"]
+  }
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="troubleshooting">
+      <div class="container">
+        <div class="section-header">
+          <h2>Troubleshooting</h2>
+          <p>Common startup and runtime questions.</p>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>No window appears after double-clicking PCVoiceAssistant.exe</h3>
+            <p>The application runs strictly in the Windows System Tray. Check the <code>^</code> hidden icons tray next to the system clock and right-click the microphone icon. Logs are written to <code>PCVoiceAssistant.log</code> in the same folder.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Windows SmartScreen warning on first launch</h3>
+            <p>The executable is unsigned. Click <strong>More info</strong> and choose <strong>Run anyway</strong>, or verify the SHA-256 checksum above before running.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Offline operation &amp; first-run startup speed</h3>
+            <p><code>openwakeword</code> ONNX models are embedded inside <code>PCVoiceAssistant.exe</code>. The Whisper speech model downloads once into <code>./models</code> next to the executable; subsequent launches load directly from disk offline.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Adjusting microphone sensitivity or audio feedback</h3>
+            <p>In <code>config.json</code>, lower <code>voice.wake_threshold</code> (e.g., <code>0.35</code>) if the wake word is missed, or change <code>feedback.mode</code> between <code>"chime"</code>, <code>"tts"</code>, <code>"both"</code>, and <code>"silent"</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>PCVoiceAssistant v1.0 — Windows 10/11 Portable Utility</span>
+    <span><a href="https://github.com/codebit-dev/PCVoiceAssistant/releases/latest/download/PCVoiceAssistant.exe" download="PCVoiceAssistant.exe" data-download-exe>Download PCVoiceAssistant.exe (153.3 MB)</a></span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
